@@ -116,27 +116,38 @@ def draw_card(config, dark_mode=False):
     card = pygame.Surface((CARD_W, CARD_H), pygame.SRCALPHA)
 
     if dark_mode:
-        frame_colors = ((24, 34, 47), (42, 57, 74), (62, 79, 98))
-        corner_colors = ((30, 43, 58), (111, 139, 165))
-        paper_shadow_color = (30, 40, 52)
-        paper_color = (36, 47, 60)
-        title_color = (236, 241, 246)
-        meta_color = (169, 184, 199)
-        divider_color = (81, 98, 116)
-        content_color = (220, 228, 236)
+        frame_colors = ((68, 43, 27), (105, 69, 38), (139, 96, 52))
+        corner_colors = ((48, 31, 21), (205, 171, 112))
+        paper_shadow_color = (18, 38, 31)
+        paper_color = (30, 79, 61)
+        title_color = (238, 241, 224)
+        meta_color = (198, 210, 188)
+        divider_color = (177, 198, 177)
+        content_color = (231, 237, 223)
     else:
-        frame_colors = ((73, 48, 35), (127, 82, 52), (178, 125, 76))
-        corner_colors = ((82, 55, 39), (218, 173, 119))
-        paper_shadow_color = (71, 49, 36)
-        paper_color = (250, 246, 229)
-        title_color = (39, 116, 170)
-        meta_color = (112, 104, 91)
-        divider_color = (220, 210, 187)
-        content_color = (45, 80, 112)
+        frame_colors = ((128, 137, 140), (205, 211, 212), (238, 240, 238))
+        corner_colors = ((92, 102, 105), (248, 249, 247))
+        paper_shadow_color = (178, 184, 183)
+        paper_color = (250, 251, 248)
+        title_color = (39, 68, 92)
+        meta_color = (99, 112, 119)
+        divider_color = (190, 198, 199)
+        content_color = (48, 73, 91)
 
     pygame.draw.rect(card, frame_colors[0], (0, 0, CARD_W, CARD_H), border_radius=24)
     pygame.draw.rect(card, frame_colors[1], (6, 6, CARD_W - 12, CARD_H - 12), border_radius=18)
     pygame.draw.rect(card, frame_colors[2], (12, 12, CARD_W - 24, CARD_H - 24), border_radius=14)
+
+    if dark_mode:
+        for y in range(18, CARD_H - 18, 10):
+            offset = (y // 10) % 3
+            pygame.draw.line(card, (119, 77, 43), (14, y + offset), (CARD_W - 14, y - offset), 1)
+        for x in range(35, CARD_W - 35, 170):
+            for y in range(15, CARD_H - 15, 43):
+                pygame.draw.line(card, (91, 58, 34), (x, y), (x + 38, y + 7), 1)
+    else:
+        pygame.draw.line(card, (255, 255, 255), (24, 16), (CARD_W - 24, 16), 2)
+        pygame.draw.line(card, (112, 121, 124), (24, CARD_H - 17), (CARD_W - 24, CARD_H - 17), 3)
 
     for x in (24, CARD_W - 24):
         for y in (24, CARD_H - 24):
@@ -146,6 +157,15 @@ def draw_card(config, dark_mode=False):
     paper_rect = pygame.Rect(24, 24, CARD_W - 48, CARD_H - 48)
     pygame.draw.rect(card, paper_shadow_color, paper_rect.move(3, 5), border_radius=12)
     pygame.draw.rect(card, paper_color, paper_rect, border_radius=12)
+
+    if dark_mode:
+        for x in range(36, CARD_W - 36, 19):
+            shade = 31 + (x % 5)
+            pygame.draw.line(card, (shade, 84, 66), (x, 28), (x + 3, CARD_H - 28), 1)
+        for y in range(32, CARD_H - 32, 23):
+            pygame.draw.line(card, (38, 86, 68), (30, y), (CARD_W - 30, y + 2), 1)
+    else:
+        pygame.draw.line(card, (245, 247, 245), (28, CARD_H - 25), (CARD_W - 28, CARD_H - 25), 2)
 
     title_font = pygame.font.Font(FONT_PATH, 68)
     meta_font = pygame.font.Font(FONT_PATH, 36)
@@ -163,7 +183,7 @@ def draw_card(config, dark_mode=False):
         card.blit(posted_surface, (CARD_W - 52 - posted_surface.get_width(), 42))
 
     divider_y = max(132, title_y + 4)
-    pygame.draw.line(card, (220, 210, 187), (52, divider_y), (CARD_W - 52, divider_y), 2)
+    pygame.draw.line(card, divider_color, (52, divider_y), (CARD_W - 52, divider_y), 2)
 
     content_top = divider_y + 15
     content_bottom = CARD_H - 62
