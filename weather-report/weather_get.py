@@ -124,25 +124,34 @@ def render_weather_image(data, output_path, light_mode=False):
     if os.path.exists(icon_file):
         icon = pygame.image.load(icon_file)
         icon.set_alpha(250)
-        fg.blit(icon, (60, 120))
+        fg.blit(icon, (60, 142))
 
     # テキスト
-    font_big = pygame.font.Font(FONT_PATH, 96)
-    font_mid = pygame.font.Font(FONT_PATH, 64)
-    font_small = pygame.font.Font(FONT_PATH, 48)
+    font_title = pygame.font.Font(FONT_PATH, 52)
+    font_big = pygame.font.Font(FONT_PATH, 76)
+    font_mid = pygame.font.Font(FONT_PATH, 52)
+    font_small = pygame.font.Font(FONT_PATH, 42)
 
     text_color = (40,52,66) if light_mode else (255,255,255)
-    txt1 = font_big.render(desc, True, text_color)
+    title_color = (54,105,160) if light_mode else (255,172,92)
+    weather_color = (54,105,160) if light_mode else (112,177,220)
+    title_txt = font_title.render("今日のお天気", True, title_color)
+    txt1 = font_big.render(desc, True, weather_color)
     txt2 = font_mid.render(f"気温 {temp:.1f}°C / 体感 {feels:.1f}°C", True, text_color)
     txt3 = font_small.render(f"湿度 {humidity}%   風 {wind}m/s", True, text_color)
 
+    title_txt.set_alpha(250)
     txt1.set_alpha(250)
     txt2.set_alpha(250)
     txt3.set_alpha(250)
 
-    fg.blit(txt1, (300, 70))
-    fg.blit(txt2, (300, 190))
-    fg.blit(txt3, (300, 280))
+    fg.blit(title_txt, (60, 24))
+    divider_color = (40,52,66,90) if light_mode else (255,255,255,120)
+    pygame.draw.line(fg, divider_color, (60, 104), (1020, 104), 2)
+
+    fg.blit(txt1, (300, 118))
+    fg.blit(txt2, (300, 205))
+    fg.blit(txt3, (300, 278))
 
     # --- 追加：情報時点と出典 ---
     font_info = pygame.font.Font(FONT_PATH, 32)
