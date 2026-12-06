@@ -14,7 +14,7 @@ from common.utils import log, safe_save
 CARD_W = 1080
 CARD_H = 480
 CONFIG_PATH = os.path.join(PROJECT_ROOT, "notice_board", "config.json")
-FONT_PATH = os.path.join(PROJECT_ROOT, "fonts", "NotoSansJP-Regular.ttf")
+FONT_PATH = os.path.join(PROJECT_ROOT, "fonts", "HGHakushuPengyososhotai.ttc")
 
 
 def load_config():
